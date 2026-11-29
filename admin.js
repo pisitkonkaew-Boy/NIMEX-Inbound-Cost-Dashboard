@@ -44,8 +44,9 @@ async function commit() {
   const rows = [...p.add, ...p.upd].map(r => FIELDS.map(k => r[k])), N = 4000;
   try {
     for (let i = 0; i < rows.length; i += N) { SET.msg = `กำลังบันทึก ${fmtN(Math.min(i + N, rows.length))} / ${fmtN(rows.length)} ใบงาน…`; renderSet(); await api({ a: 'upsert', rows: rows.slice(i, i + N) }); }
+    if (window.__hubImport) { SET.busy = false; SET.msg = 'บันทึกแล้ว'; SET.plan = null; return { ok: true }; }
     SET.msg = 'บันทึกแล้ว กำลังโหลดข้อมูลใหม่…'; renderSet(); setTimeout(() => location.reload(), 700);
-  } catch (e) { SET.busy = false; SET.msg = 'บันทึกไม่สำเร็จ: ' + (e.message === 'unknown' || e.message === 'denied' ? 'ตรวจว่าวาง Code.gs เวอร์ชันใหม่และ Deploy แล้ว' : e.message); renderSet(); }
+  } catch (e) { SET.busy = false; SET.msg = 'บันทึกไม่สำเร็จ: ' + (e.message === 'unknown' || e.message === 'denied' ? 'ตรวจว่าวาง Code.gs เวอร์ชันใหม่และ Deploy แล้ว' : e.message); renderSet(); return { ok: false, msg: SET.msg }; }
 }
 function renderSet() { const b = $('#set-up'); if (b) b.innerHTML = `${SET.msg ? `<p class="msg" role="status">${esc(SET.msg)}</p>` : ''}${planHtml()}`; }
 function monthsInfo() {
@@ -287,4 +288,9 @@ window.doExport = async a => {
 };
 window.NXA = { infographic, slideSheet, compose, sheetsData, summaryText, picked, toPng, stamp, card, sheetHead, sheetFoot, wrap, infoPiece, kpiPiece, miniTable, svgI, embed, CARD, PCOL };
 render(true);
+/* NIMEX Fleet Hub: รับไฟล์จาก "ศูนย์เติมไฟล์" ของ Hub — ใช้ตัวอ่านไฟล์และการบันทึกเดิมของหน้านี้ทั้งหมด ไม่มีสูตรใหม่
+   plan(files) = อ่านไฟล์แล้วคืนตัวอย่างแบบเดียวกับหน้าเติมไฟล์ · commit() = บันทึกเหมือนกดปุ่ม "บันทึกลงระบบ" (ไม่โหลดหน้าใหม่) */
+window.NX_IMPORT = { v: 1, accepts: ['NIMEX06006'], ready: () => !!window.ADMIN && Array.isArray(RAW),
+  plan: async files => { window.__hubImport = 1; await readFiles(files); const p = SET.plan; return { ok: !!(p && p.recs.length && !p.needDeploy && (p.add.length + p.upd.length)), html: planHtml() }; },
+  commit: async () => { window.__hubImport = 1; const r = await commit(); return r || { ok: false, msg: SET.msg || 'ไม่มีข้อมูลให้บันทึก' }; } };
 })();
