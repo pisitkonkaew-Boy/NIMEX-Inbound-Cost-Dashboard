@@ -100,8 +100,8 @@ const gradeOf = p => showGrade() ? C.gradeOf(p) : '';
 const GRC = { A: 'var(--gA)', B: 'var(--gB)', C: 'var(--gC)', D: 'var(--gD)', E: 'var(--gF)', F: 'var(--gF)' };
 
 /* ---------- palette + charts (SVG ล้วน ใช้ทั้งหน้าจอและไฟล์ส่งออก) ---------- */
-function pal() { const s = getComputedStyle(document.documentElement), g = k => s.getPropertyValue(k).trim(); return { ink: g('--ink'), muted: g('--muted'), line: g('--line'), panel: g('--panel'), s: [g('--s1'), g('--s2'), g('--s3'), g('--s4'), g('--s5')], bad: g('--bad'), warn: g('--warn'), good: g('--good'), gold: g('--gold-l'), up: g('--up') || '#1f8a4c' }; }
-const LIGHT = { ink: '#0b1f3f', muted: '#55657f', line: '#dbe3f0', panel: '#ffffff', s: ['#1d57b8', '#b8860b', '#6e93d6', '#b8334a', '#2f8f8f'], bad: '#b8334a', warn: '#d9822b', good: '#1d57b8', gold: '#d4af37', up: '#1f8a4c' };
+function pal() { const s = getComputedStyle(document.documentElement), g = k => s.getPropertyValue(k).trim(); return { ink: g('--ink'), muted: g('--muted'), line: g('--line'), panel: g('--panel'), s: [g('--s1'), g('--s2'), g('--s3'), g('--s4'), g('--s5')], bad: g('--bad'), warn: g('--warn'), good: g('--good'), gold: g('--gold-l'), up: g('--up') || '#1d57b8' }; }
+const LIGHT = { ink: '#0b1f3f', muted: '#55657f', line: '#dbe3f0', panel: '#ffffff', s: ['#1d57b8', '#b8860b', '#6e93d6', '#b8334a', '#2f8f8f'], bad: '#b8334a', warn: '#d9822b', good: '#1d57b8', gold: '#d4af37', up: '#1d57b8' };
 const GCOL = (P, g) => g === 'AB' ? P.s[1] : g === 'CC' ? P.s[0] : P.ink;
 const FONT = 'font-family="Prompt,sans-serif"';
 function niceMax(v) { if (v <= 0) return 1; const e = Math.pow(10, Math.floor(Math.log10(v))), n = v / e; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * e; }
@@ -297,7 +297,7 @@ function kpiHtml(K) {
   const X = extraStats(K.rows, K.A);
   return `<div class="kpis" id="kpi-grid">${K.list.map(k => `<button class="kpi" style="--bar:${barOf(k.cls)}" data-act="page:${k.id === 'pct' || k.id === 'cost' ? 'analysis' : k.id === 'revenue' ? 'dc' : 'daily'}" aria-label="${esc(k.l + ' ' + k.txt)}">${badge(k.cls) ? `<span class="g">${badge(k.cls)}</span>` : ''}${k.grade ? `<span class="kg" style="background:${GRC[k.grade]}">เกรด ${k.grade}</span>` : ''}<span class="l">${esc(k.l)}</span><span class="v">${esc(k.txt)}${k.unit && k.id !== 'pct' ? ` <small>${esc(k.unit)}</small>` : ''}</span><span class="d">${esc(k.sub)}</span>${k.sub2 ? `<span class="d d2">${esc(k.sub2)}</span>` : ''}<span class="s">${k.dtxt ? `<b class="${k.d.color === 'good' ? 'up' : k.d.color === 'bad' ? 'dn' : 'eq'}">${esc(k.dtxt)}</b><span class="pv"> · ก่อนหน้า ${esc(k.prev)}</span>` : '&nbsp;'}</span></button>`).join('')}</div>
   ${statsHtml(K)}
-  ${K.pr ? `<p class="note" style="margin:-4px 0 0">ลูกศรเทียบกับ ${esc(K.pr.l)} · สีน้ำเงินเขียว = ดีขึ้น สีแดง = แย่ลง</p>` : ''}`;
+  ${K.pr ? `<p class="note" style="margin:-4px 0 0">ลูกศรเทียบกับ ${esc(K.pr.l)} · สีน้ำเงินน้ำเงิน = ดีขึ้น สีแดง = แย่ลง</p>` : ''}`;
 }
 
 /* ---------- daily series ---------- */

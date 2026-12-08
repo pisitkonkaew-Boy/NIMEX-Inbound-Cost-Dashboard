@@ -77,7 +77,7 @@ const tx = (lines, x, y, fs, lh, attrs) => lines.map((l, i) => `<text x="${x}" y
 /* ---------- ภาพ 16:9 ---------- */
 function infoAction() {
   const W = 1920, H = 1080, head = 120, foot = 44, m = 24, A_ = A(), INK = '#0b1f3f', MUT = '#55657f', PL = plan(), r = PL.res, kpi = C.SETTINGS.kpi;
-  const GC = g => SX().gradeCol(g), PC = v => A_.PCOL(v), DCOL = d => d ? (d.color === 'good' ? '#1f8a4c' : d.color === 'bad' ? '#b8334a' : MUT) : MUT;
+  const GC = g => SX().gradeCol(g), PC = v => A_.PCOL(v), DCOL = d => d ? (d.color === 'good' ? '#1d57b8' : d.color === 'bad' ? '#b8334a' : MUT) : MUT;
   let b = '';
   /* 1) ผล */
   const y0 = head + 16, rh0 = 118;
@@ -85,9 +85,9 @@ function infoAction() {
   <circle cx="44" cy="${rh0 / 2}" r="24" fill="#d4af37"/><text x="44" y="${rh0 / 2 + 9}" text-anchor="middle" font-size="26" font-weight="700" fill="#0a2a5e">1</text><text x="82" y="42" font-size="20" font-weight="600" fill="#e6d79c">ผล</text><text x="82" y="70" font-size="14" fill="#cfdcf2">${esc(NX.rangeLabel())}</text><text x="82" y="92" font-size="14" fill="#cfdcf2">${esc(NX.scopeText())}</text>`;
   const cells = [
     { l: '% ค่าจ้างต่อรายได้', v: fmtP(r.pct), s: `KPI ≤ ${fmtN(kpi, 2)}%`, c: r.cls === 'bad' ? '#ffb3bf' : r.cls === 'warn' ? '#f6c48f' : '#fff', g: r.grade },
-    { l: 'ห่างจาก KPI', v: Number.isFinite(r.gap) ? (r.gap > 0 ? '+' : '') + fmtN(r.gap, 2) + ' จุด' : '–', s: r.gap > 0 ? 'เกินเกณฑ์' : 'อยู่ในเกณฑ์', c: r.gap > 0 ? '#ffb3bf' : '#9fe3c4' },
+    { l: 'ห่างจาก KPI', v: Number.isFinite(r.gap) ? (r.gap > 0 ? '+' : '') + fmtN(r.gap, 2) + ' จุด' : '–', s: r.gap > 0 ? 'เกินเกณฑ์' : 'อยู่ในเกณฑ์', c: r.gap > 0 ? '#ffb3bf' : '#8fb8ff' },
     { l: 'ส่วนเกิน KPI (บาท)', v: fmtN(r.excess), s: 'ค่าจ้าง − รายได้ × KPI', c: '#fff' },
-    { l: 'เทียบช่วงก่อนหน้า', v: r.dtxt || 'ไม่มีช่วงก่อนหน้า', s: r.pr ? 'ก่อนหน้า ' + r.prev : '', c: r.d ? (r.d.color === 'good' ? '#9fe3c4' : r.d.color === 'bad' ? '#ffb3bf' : '#fff') : '#cfdcf2' },
+    { l: 'เทียบช่วงก่อนหน้า', v: r.dtxt || 'ไม่มีช่วงก่อนหน้า', s: r.pr ? 'ก่อนหน้า ' + r.prev : '', c: r.d ? (r.d.color === 'good' ? '#8fb8ff' : r.d.color === 'bad' ? '#ffb3bf' : '#fff') : '#cfdcf2' },
     { l: 'รายได้ / ค่าจ้าง / เที่ยว', v: `${NX.fmtK(r.revenue)} / ${NX.fmtK(r.cost)}`, s: fmtN(r.trips) + ' เที่ยว', c: '#fff' }];
   const cx0 = 560, cw = (W - 2 * m - cx0 - 20) / cells.length;
   cells.forEach((c, i) => { const x = cx0 + i * cw; b += `<line x1="${x}" x2="${x}" y1="18" y2="${rh0 - 22}" stroke="rgba(255,255,255,.18)"/><text x="${x + cw / 2}" y="34" text-anchor="middle" font-size="14" fill="#e6d79c">${esc(c.l)}</text><text x="${x + cw / 2 - (c.g ? 26 : 0)}" y="72" text-anchor="middle" font-size="${c.v.length > 14 ? 22 : 31}" font-weight="700" fill="${c.c}">${esc(c.v)}</text><text x="${x + cw / 2}" y="96" text-anchor="middle" font-size="12.5" fill="#cfdcf2">${esc(c.s)}</text>` + (c.g && c.g !== '–' ? `<rect x="${x + cw / 2 + 52}" y="44" width="38" height="36" rx="8" fill="${GC(c.g)}"/><text x="${x + cw / 2 + 71}" y="70" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">${c.g}</text>` : ''); });
@@ -102,7 +102,7 @@ function infoAction() {
   /* แถวปัญหา */
   const yr = y1 + th + 8, avail = H - foot - 12 - yr, n = PL.items.length, rh = Math.min(158, (avail - (n - 1) * 8) / n);
   PL.items.forEach((it, i) => {
-    const T = tpl(it.t), y = yr + i * (rh + 8), sev = it.t === 'ok' ? '#1f8a4c' : i === 0 ? '#b8334a' : i < 3 ? '#d9822b' : '#6e93d6';
+    const T = tpl(it.t), y = yr + i * (rh + 8), sev = it.t === 'ok' ? '#1d57b8' : i === 0 ? '#b8334a' : i < 3 ? '#d9822b' : '#6e93d6';
     b += `<g transform="translate(0 ${y})"><rect x="${m}" width="${W - 2 * m}" height="${rh}" rx="12" fill="#fff" stroke="#dbe3f0"/><rect x="${m}" width="6" height="${rh}" rx="3" fill="${sev}"/>`;
     b += `<circle cx="${m + 34}" cy="30" r="17" fill="${sev}"/><text x="${m + 34}" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${it.t === 'ok' ? '✓' : i + 1}</text>`;
     const x1 = colX[1] + 8, w1 = colW[1] - 24;

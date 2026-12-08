@@ -66,7 +66,7 @@ function bwPiece(key, w, h, miniTable) {
   const t = `ดีสุด/แย่สุด ${LV} · ${R.M.t}` + (R.k ? ` (${R.k} + ${R.k} จาก ${R.len})` : ` (มี ${R.len} รายการ)`);
   if (!R.rows.length) return { t, s: `<text x="${w / 2}" y="40" text-anchor="middle" font-size="16" fill="#55657f">ไม่มีข้อมูลในตัวกรองนี้</text>`, h: 70 };
   const tb = miniTable([
-    { t: '', w: 1.1, c: 1, f: r => r.lab, col: r => r.lab === 'ดีสุด' ? '#1f8a4c' : '#b8334a' },
+    { t: '', w: 1.1, c: 1, f: r => r.lab, col: r => r.lab === 'ดีสุด' ? '#1d57b8' : '#b8334a' },
     { t: LV, w: 3.1, f: r => r.name }, { t: 'รายละเอียด', w: 2.8, f: r => r.loc },
     { t: 'เที่ยว', w: 1, r: 1, f: r => fmtN(r.agg.trips) }, { t: R.M.t.replace(' (บาท)', ''), w: 1.8, r: 1, f: r => R.M.x(r.v) }], R.rows, w, h);
   return { t, s: tb.s, h: tb.h };
@@ -216,7 +216,7 @@ function chartFor(spec, w, h) {
 /* ---------- อินโฟกราฟิก 16:9 ---------- */
 function info169() {
   const W = 1920, H = 1080, head = 120, foot = 44, m = 24, g = 16, K = NX.kpiData(), St = NX.statData(K), all = S.group === 'all';
-  const DCOL = d => d ? (d.color === 'good' ? '#1f8a4c' : d.color === 'bad' ? '#b8334a' : '#55657f') : '#55657f';
+  const DCOL = d => d ? (d.color === 'good' ? '#1d57b8' : d.color === 'bad' ? '#b8334a' : '#55657f') : '#55657f';
   const dtext = (d, prev) => d ? ((d.dir > 0 ? '▲ ' : d.dir < 0 ? '▼ ' : '') + (d.text || 'เท่าเดิม') + (prev ? ' · ก่อนหน้า ' + prev : '')) : 'ไม่มีช่วงก่อนหน้า';
   const byId = id => K.list.find(k => k.id === id), U = id => St.units.find(u => u.id === id), tp = St.trip, smx = o => fmtN(o.s) + ' / ' + fmtN(o.m);
   const pct = byId('pct'), cards = [
@@ -246,7 +246,7 @@ function info169() {
 function info169Home() {
   const PCOL = v => A().PCOL(v);
   const W = 1920, H = 1080, head = 120, foot = 44, m = 24, g = 14, K = NX.kpiData(), St = NX.statData(K), all = S.group === 'all', byWork = NX.HAS_DI && S.work === 'all', P = NX.LIGHT, A_ = A();
-  const DCOL = d => d ? (d.color === 'good' ? '#1f8a4c' : d.color === 'bad' ? '#b8334a' : '#55657f') : '#55657f';
+  const DCOL = d => d ? (d.color === 'good' ? '#1d57b8' : d.color === 'bad' ? '#b8334a' : '#55657f') : '#55657f';
   const kw = (W - 2 * m - 7 * g) / 8, kh = 164, y0 = head + 16; let b = '';
   K.list.forEach((k, i) => {
     const x = m + i * (kw + g), bar = k.id === 'pct' ? ({ good: '#6e93d6', warn: '#d9822b', bad: '#b8334a' }[k.cls] || '#d4af37') : '#d4af37';
@@ -290,7 +290,7 @@ function info169Home() {
     b += panel(m, tc.T ? tc.T.title : '% ค่าจ้างรายวัน', 'ไม่แสดงวันอาทิตย์' + (tc.T && tc.T.note ? ' · ' + tc.T.note : ''), '', '', '', tc.svg ? chartIn(tc.svg, 76) + legendRow(ph - 16) : `<text x="${pw / 2}" y="${ph / 2}" text-anchor="middle" font-size="18" fill="#55657f">ไม่มีข้อมูลรายวัน</text>`);
     b += panel(m + pw + g, '% ค่าจ้าง ราย DC แยก AB / CC', K.pr ? 'ลูกศรเทียบ' + K.pr.l.replace(/\s*\(.*\)/, '') : 'ไม่มีช่วงก่อนหน้า', fmtP(K.A.total.pct), PCOL(K.A.total.pct), K.A.total.trips ? grade(K.A.total.pct) : '', chartIn(dcb, 70));
   }
-  const ftxt = `% ค่าจ้าง = ค่าจ้าง ÷ รายได้ × 100 · KPI ≤ ${fmtN(C.SETTINGS.kpi, 2)}%${gradeNote() ? ' · ' + gradeNote() : ''}` + (byWork ? ' · เข้ารับในสายคิดแบบ' + (NX.CALCS[S.calc] || '') : '') + ' · ผลต่าง: เขียว = ดีขึ้น แดง = แย่ลง' + (K.pr ? ' · เทียบ ' + K.pr.l : '');
+  const ftxt = `% ค่าจ้าง = ค่าจ้าง ÷ รายได้ × 100 · KPI ≤ ${fmtN(C.SETTINGS.kpi, 2)}%${gradeNote() ? ' · ' + gradeNote() : ''}` + (byWork ? ' · เข้ารับในสายคิดแบบ' + (NX.CALCS[S.calc] || '') : '') + ' · ผลต่าง: น้ำเงิน = ดีขึ้น แดง = แย่ลง' + (K.pr ? ' · เทียบ ' + K.pr.l : '');
   const footSvg = `<rect y="${H - foot}" width="${W}" height="${foot}" fill="#0a2a5e"/><rect y="${H - foot}" width="${W}" height="3" fill="#d4af37"/><text x="${W / 2}" y="${H - foot / 2 + 5}" text-anchor="middle" font-size="${ftxt.length > 190 ? 12.5 : 14}" fill="#dfe8f7">${esc(ftxt)}</text>`;
   return A_.wrap(W, H, A_.sheetHead(W, head, 'h169h') + b + footSvg);
 }

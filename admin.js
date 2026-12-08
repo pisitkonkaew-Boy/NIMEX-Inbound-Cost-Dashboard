@@ -161,9 +161,9 @@ function miniTable(cols, data, W, h) {
 }
 function kpiPiece(w, h) {
   const K = NX.kpiData(), St = NX.statData(K), all = S.group === 'all', gap = 12, sh = all ? 150 : 96, natCh = 132, cw = (w - 3 * gap) / 4, ch = h ? Math.max(natCh, (h - sh - 2 * gap) / 2) : natCh; let s = '';
-  K.list.forEach((t, i) => { const x = i % 4 * (cw + gap), y = Math.floor(i / 4) * (ch + gap), bar = BAR[t.cls] || BAR.none, arrow = t.d ? (t.d.color === 'good' ? '#9fe3c4' : t.d.color === 'bad' ? '#ffb3bf' : '#cfdcf2') : '#cfdcf2';
+  K.list.forEach((t, i) => { const x = i % 4 * (cw + gap), y = Math.floor(i / 4) * (ch + gap), bar = BAR[t.cls] || BAR.none, arrow = t.d ? (t.d.color === 'good' ? '#8fb8ff' : t.d.color === 'bad' ? '#ffb3bf' : '#cfdcf2') : '#cfdcf2';
     s += `<g transform="translate(${x} ${y})"><rect width="${cw}" height="${ch}" rx="14" fill="#0a2a5e"/><path d="M0 ${ch - 5}h${cw}v-.01c0 3-2 5-5 5H5c-3 0-5-2-5-5z" fill="${bar}"/><circle cx="24" cy="24" r="15" fill="#d4af37"/>${svgI(KI[t.id], 14, 14, 20, '#0a2a5e', 2.2)}<text x="${cw / 2}" y="${ch * .24}" text-anchor="middle" font-size="15" fill="#e6d79c">${esc(t.l)}</text><text x="${cw / 2}" y="${ch * .5 + 6}" text-anchor="middle" font-size="31" font-weight="600" fill="#fff">${esc(t.txt)}</text><text x="${cw / 2}" y="${ch * .5 + 30}" text-anchor="middle" font-size="12.5" fill="#cfdcf2">${esc(t.id === 'pct' ? 'KPI ≤ ' + fmtN(C.SETTINGS.kpi, 2) + '%' : t.unit)}${S.group === 'all' && t.id !== 'pct' ? '' : ''}</text>${t.dtxt ? `<text x="${cw / 2}" y="${ch - 16}" text-anchor="middle" font-size="13" fill="${arrow}">${esc(t.dtxt)} · ก่อนหน้า ${esc(t.prev)}</text>` : ''}${t.id === 'pct' ? `<rect x="${cw - 38}" y="9" width="28" height="28" rx="7" fill="${bar}"/><text x="${cw - 24}" y="29" text-anchor="middle" font-size="16" font-weight="600" fill="#fff">${t.cls === 'good' ? '✓' : t.cls === 'warn' ? '!' : '✕'}</text>` : ''}</g>`; });
-  const y = 2 * ch + 2 * gap, DC = d => d ? (d.color === 'good' ? '#1f8a4c' : d.color === 'bad' ? '#b8334a' : '#55657f') : '#55657f', smx = o => fmtN(o.s) + ' / ' + fmtN(o.m), tp = St.trip;
+  const y = 2 * ch + 2 * gap, DC = d => d ? (d.color === 'good' ? '#1d57b8' : d.color === 'bad' ? '#b8334a' : '#55657f') : '#55657f', smx = o => fmtN(o.s) + ' / ' + fmtN(o.m), tp = St.trip;
   const boxes = [{ icon: 'truck', l: tp.l, v: smx(tp.T), u: '', dt: tp.P ? 'ก่อนหน้า ' + smx(tp.P.T) : 'นับใบงานต่อทะเบียนต่อวัน', dc: '#55657f', g: g => [smx(tp[g]), tp.P ? 'ก่อนหน้า ' + smx(tp.P[g]) : '', '#55657f'] },
     ...St.units.map(U => ({ icon: U.icon, l: U.l, v: U.x(U.T), u: U.u, dt: (U.dT ? U.dT.t + ' · ' : '') + (Number.isFinite(U.pT) ? 'ก่อนหน้า ' + U.x(U.pT) : 'ไม่มีช่วงก่อนหน้า'), dc: DC(U.dT), g: g => [U.x(U[g]), U['d' + g] ? U['d' + g].t : '', DC(U['d' + g])] }))];
   boxes.forEach((b, i) => { const x = i * (cw + gap); let t = `<g transform="translate(${x} ${y})"><rect width="${cw}" height="${sh}" rx="12" fill="#f2f5fb" stroke="#dbe3f0"/><circle cx="30" cy="34" r="19" fill="#0a2a5e"/>${svgI(b.icon, 19, 23, 22, '#d4af37')}<text x="60" y="24" font-size="13.5" fill="#55657f">${esc(b.l)}</text><text x="60" y="49" font-size="20" font-weight="600" fill="#0b1f3f">${esc(b.v)}${b.u ? `<tspan font-size="12.5" font-weight="400" fill="#55657f"> ${esc(b.u)}</tspan>` : ''}</text><text x="60" y="70" font-size="12.5" fill="${b.dc}">${esc(b.dt)}</text>`;
@@ -190,7 +190,7 @@ function infoPiece(k, w, o = {}) {
     defs.forEach(([l, key, f, hi, isP], j) => { const y = (j + 1) * rh; if (j % 2) s += `<rect x="${x0}" y="${y}" width="${rw}" height="${rh}" fill="#f2f5fb"/>`; s += `<text x="${x0 + 10}" y="${y + bl}" font-size="${fs}" font-weight="600" fill="#0b1f3f">${l}</text>`;
       gs.forEach((g, i) => { const v = K.A[g][key], d = PA && PA[g].trips ? C.diff(v, PA[g][key], hi, !!isP) : null, cx = x0 + lc + cw * i + cw * .52, col = isP ? PCOL(v) : '#0b1f3f';
         s += `<text x="${cx}" y="${y + bl}" text-anchor="end" font-size="${fs}" font-weight="${isP ? 600 : 400}" fill="${col}">${esc(f(v))}</text>`;
-        if (d && d.text) s += `<text x="${cx + 7}" y="${y + bl}" font-size="${fs - 3}" fill="${d.color === 'good' ? '#1f8a4c' : d.color === 'bad' ? '#b8334a' : '#55657f'}">${d.dir > 0 ? '▲' : d.dir < 0 ? '▼' : ''} ${esc(d.text)}</text>`; }); });
+        if (d && d.text) s += `<text x="${cx + 7}" y="${y + bl}" font-size="${fs - 3}" fill="${d.color === 'good' ? '#1d57b8' : d.color === 'bad' ? '#b8334a' : '#55657f'}">${d.dir > 0 ? '▲' : d.dir < 0 ? '▼' : ''} ${esc(d.text)}</text>`; }); });
     s += '</g>';
     const bx0 = narrow ? Dm + 22 : x0, bw0 = w - bx0, by = narrow ? band / 2 - gs.length * 17 + 4 : th + 14;
     if (narrow || barsH) { const lw2 = 116, tw = bw0 - lw2 - 8, mxp = Math.max(kpi * 1.6, ...gs.map(g => K.A[g].pct || 0)) * 1.1, sx = v => bx0 + lw2 + tw * Math.min(v, mxp) / mxp;
@@ -286,6 +286,19 @@ window.doExport = async a => {
   } catch (e) { say(e && e.message === 'lib' ? 'โหลดตัวช่วยส่งออกไม่สำเร็จ ลองเปิดหน้าใหม่อีกครั้ง' : 'สร้างไฟล์ไม่สำเร็จ ลองเลือกส่วนน้อยลง'); console.error(e); }
   document.querySelectorAll('#sheet .btn').forEach(b => b.disabled = false);
 };
+/* ผลราย DC (A4 แนวตั้ง): ใช้ dcAgg / between / prevRange เดิมของหน้า ไม่คำนวณใหม่ */
+function dcPageList(keys) {
+  const NX = window.NX, S2 = window.NXS, pr = NX.prevRange(), cur = NX.dcAgg(NX.filt({ dc: 'all' })), prev = pr ? new Map(NX.dcAgg(NX.between(pr.a, pr.b, { dc: 'all' })).map(d => [d.dc, d])) : null;
+  const T = C.aggregate(NX.filt({ dc: 'all' })).total, PT = pr ? C.aggregate(NX.between(pr.a, pr.b, { dc: 'all' })).total : null, th = { day: 'ประจำวัน', week: 'ประจำสัปดาห์', month: 'ประจำเดือน' }[S.mode] || '';
+  return keys.map(k => {
+    const M = S2.BWM[k], f = a => { const v = a ? M.f(a) : NaN; return Number.isFinite(v) ? v : null; }, pct = k === 'pct', gOn = pct && +C.SETTINGS.showGrade !== 0;
+    return { file: 'DC-' + k, sys: 'Inbound Cost', kpi: { name: M.t, dim: NX.scopeText(), unit: pct ? '%' : 'num', dec: pct || k === 'cpb' || k === 'cpx' || k === 'avgPoints' ? 2 : 0, dir: M.hi ? 1 : -1,
+      target: pct ? +C.SETTINGS.kpi : '', grade: gOn ? (v => { const g = S2.grade(v); return g === '–' ? '' : g; }) : null, critTxt: pct ? 'KPI ≤ ' + fmtN(+C.SETTINGS.kpi, 2) + '%' : '' },
+      period: { th, label: NX.rangeLabel(), prev: pr ? pr.l : '' }, total: { v: f(T), pv: PT && PT.trips ? f(PT) : null },
+      rows: cur.map(d => ({ name: d.name, v: f(d.agg), n: d.agg.trips, pv: prev && prev.has(d.dc) ? f(prev.get(d.dc).agg) : null })), unitN: 'เที่ยว', logo: LOGO, fontCss: fontCss() };
+  });
+}
+{ const _oe = window.openExport; window.openExport = (...a) => { _oe(...a); if (!window.NXDC || !window.NXS) return; const b = document.querySelector('[data-act="doxlsx"]'); if (b) NXDC.ui(b.parentElement, { kpis: NXS.BW_KEYS.map(k => [k, NXS.BWM[k].t]), build: dcPageList, save, stamp, say }); }; }
 window.NXA = { infographic, slideSheet, compose, sheetsData, summaryText, picked, toPng, stamp, card, sheetHead, sheetFoot, wrap, infoPiece, kpiPiece, miniTable, svgI, embed, CARD, PCOL };
 render(true);
 /* NIMEX Fleet Hub: รับไฟล์จาก "ศูนย์เติมไฟล์" ของ Hub — ใช้ตัวอ่านไฟล์และการบันทึกเดิมของหน้านี้ทั้งหมด ไม่มีสูตรใหม่

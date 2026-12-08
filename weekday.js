@@ -5,7 +5,7 @@
 (function () {
 const NX = window.NX, C = NX.C, S = NX.S, { esc, fmtN } = NX, A = () => window.NXA;
 const DOW = [1, 2, 3, 4, 5, 6, 0], DN = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
-const INK = '#0b1f3f', MUT = '#55657f', NAV = '#0a2a5e', GOLD = '#b8860b', BLUE = '#1d57b8', GOOD = '#1f8a4c', BAD = '#b8334a', LINE = '#e3e9f3', GREY = '#8a97ad';
+const INK = '#0b1f3f', MUT = '#55657f', NAV = '#0a2a5e', GOLD = '#b8860b', BLUE = '#1d57b8', GOOD = '#1d57b8', BAD = '#b8334a', LINE = '#e3e9f3', GREY = '#8a97ad';
 const GC = { ALL: INK, AB: GOLD, CC: BLUE };
 const P2 = p => fmtN(p, 2) + '%';
 const ALLF = { group: 'all', work: 'all', trip: 'all', route: '', plate: '' };
@@ -82,7 +82,7 @@ function infoWeekday() {
   /* ซ้าย: ตาราง 3 มิติ */
   const cy = ky + kh + 14, ch = H - foot - 14 - cy, lw = 1262, lx = m, rx = m + lw + 14, rw = W - m - rx;
   b += card(lx, cy, lw, ch) + T(lx + lw / 2, cy + 30, 'ผลรวม ' + M.label + ' · มิติงาน × วันทำการ', { fs: 19, a: 'middle', w: 600, c: NAV });
-  const note = (prev ? `ใต้ตัวเลข = เทียบ ${M.pr.l} (วันในสัปดาห์เดียวกัน) · ▲▼ เขียว = ดีขึ้น · แดง = แย่ลง · ` : M.pr ? 'ไม่มีข้อมูลช่วงก่อนหน้า · ' : '') + `%ต้นทุน เขียว = ผ่าน KPI · แดง = เกิน KPI ${fmtN(kpi, 0)}%`;
+  const note = (prev ? `ใต้ตัวเลข = เทียบ ${M.pr.l} (วันในสัปดาห์เดียวกัน) · ▲▼ น้ำเงิน = ดีขึ้น · แดง = แย่ลง · ` : M.pr ? 'ไม่มีข้อมูลช่วงก่อนหน้า · ' : '') + `%ต้นทุน น้ำเงิน = ผ่าน KPI · แดง = เกิน KPI ${fmtN(kpi, 0)}%`;
   b += T(lx + lw / 2, cy + 52, note, { fs: 12.5, a: 'middle', c: MUT });
   const tx = lx + 16, tw = lw - 32, G = grid(tx, tw, 190, 8), th = 43, rh = 43, gap = Math.max(8, (ch - 66 - 14 - 3 * (th + 4 * rh)) / 2);
   let y = cy + 66;
