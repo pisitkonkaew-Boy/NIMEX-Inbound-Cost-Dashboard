@@ -145,7 +145,7 @@
     d.querySelector('#nxdc-go').onclick = function () {
       var b = this, sel = d.querySelector('#nxdc-k').value, keys = sel === '*' ? cfg.kpis.map(function (k) { return k[0]; }) : [sel], st = cfg.stamp ? cfg.stamp() : 'NIMEX';
       b.disabled = true; say('กำลังสร้างผลราย DC…');
-      Promise.resolve(document.fonts && document.fonts.ready).then(function () { return many(cfg.build(keys), 2); }).then(function (out) {
+      Promise.resolve(document.fonts && document.fonts.ready).then(function () { return cfg.build(keys); }).then(function (L) { return many(L, 2); }).then(function (out) {
         if (!out.length) throw new Error('empty');
         if (out.length === 1) return cfg.save(st + '-' + out[0].name, out[0].blob);
         return zipLib().then(function (Z) { var z = new Z(); out.forEach(function (f) { z.file(st + '-' + f.name, f.blob); }); return z.generateAsync({ type: 'blob' }); }).then(function (bl) { return cfg.save(st + '-DC-Pages.zip', bl); });
